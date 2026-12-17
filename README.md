@@ -54,17 +54,18 @@ git -C /home/$USER/BioRag-VertorDB push
 - `push`가 거절되면(다른 사람이 먼저 올림) `git -C /home/$USER/BioRag-VertorDB pull --rebase`를 실행한 뒤 다시 `push`한다.
 - AWS CLI(`aws s3 sync`)로 받은 것은 기록 줄이 출력되지 않는다. 파일 수(`find 폴더 -type f | wc -l`)와 용량(`du -sh 폴더`)을 재서 같은 형식으로 직접 적는다.
 
-**지금 할 일 (2026-10-23 기준, 진행 현황은 [RUNS.md](RUNS.md) 요약표)**
+**지금 할 일 (2026-12-17 기준, 진행 현황은 [RUNS.md](RUNS.md) 요약표)**
 
-| 담당 | 상태 | 다음 명령 |
+1차 다운로드(담당 1~3)는 모두 끝났다. 지금은 2차 증분 다운로드를 한다. 1차 이후 각 저장소에 새로 올라오거나 바뀐 데이터만 받는다. 절차와 명령은 [docs/round2.md](docs/round2.md)에 있다.
+
+| 담당 | 받는 것 | 단계 |
 |---|---|---|
-| 담당 1 PMC | 메타데이터 sync 진행 중(lucia, 10-24 03:00 무렵 완료 추정) | 끝나면 같은 sync를 한 번 더 실행한 뒤 `python3 /home/$USER/BioRag-VertorDB/scripts/pmc.py grade`, 이어서 `python3 /home/$USER/BioRag-VertorDB/scripts/pmc.py fetch --grade A --workers 32` |
-| 담당 1 선택 OpenAlex | 완료(jmahn, 3,131개·704G) | 없음 |
-| 담당 2 PubMed | 완료(hyungil, 69.9GB) | 없음 |
-| 담당 3 openFDA·ClinicalTrials.gov | 완료(lucia, 1.6GB·2.0GB) | 없음 |
+| 담당 4 (아마존 S3) | PMC 메타데이터 변경분, 등급 다시 판정, 새 A 등급 본문과 1차 실패 15,692개 | 4-1 ~ 4-5 |
+| 담당 5 (일반 다운로드 + S3 확인) | PubMed 갱신본 1688번부터, openFDA·ClinicalTrials.gov 새 판(새 폴더), OpenAlex 변경량 확인 | 5-1 ~ 5-5 |
 
-- 같은 폴더를 두 사람이 동시에 sync하지 않는다. 담당 1의 PMC 메타데이터는 lucia가 실행 중이므로 끝날 때까지 기다린다.
-- 이전에 zip으로 받은 `/hdd_2/bio-data/src/bio-rag-data`는 그대로 두어도 된다. 새 작업은 홈 폴더의 저장소에서 한다.
+- 같은 폴더를 두 사람이 동시에 받지 않는다. 담당 4와 담당 5는 쓰는 폴더가 달라 같은 시간에 진행해도 된다.
+- 1차 결과(코퍼스 v1)는 덮어쓰지 않는다. openFDA와 ClinicalTrials.gov는 `/hdd_2/bio-data/v2-20261217`에 받는다.
+- 이전에 zip으로 받은 `/hdd_2/bio-data/src/bio-rag-data`에서 실행해도 된다. 명령의 스크립트 경로만 그 폴더로 바꾼다.
 
 ## 한눈에 보기
 
@@ -348,6 +349,7 @@ $BIO_DATA_ROOT/                  (기본값: 저장소 안 data/)
 
 - [docs/aws-cli-practice.md](docs/aws-cli-practice.md): 팀 IAM 자격 증명 설정, 공개 PMC 저장소로 하는 AWS CLI 연습, 메타데이터 전체 sync, 자격 증명 안전 수칙
 - [docs/runbook.md](docs/runbook.md): 소스별 수집 방법, 요청 한도와 약관 요약표, 수집 기록 양식(조사 단계에서 만든 수집 런북 사본)
+- [docs/round2.md](docs/round2.md): 2차 증분 다운로드 절차(담당 4·5, 기준일 2026-12-17)
 - [RUNS.md](RUNS.md): 팀 수집 기록
 
 ## 라이선스
